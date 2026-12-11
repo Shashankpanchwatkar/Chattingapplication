@@ -1,0 +1,542 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family:
+            -apple-system,
+            BlinkMacSystemFont,
+            "SF Pro Display",
+            "SF Pro Text",
+            "Segoe UI",
+            sans-serif;
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(58, 18, 45, 0.22),
+                    rgba(255, 218, 236, 0.12) 48%,
+                    rgba(55, 19, 47, 0.2)
+            ),
+            radial-gradient(
+                    circle at 15% 15%,
+                    rgba(255, 133, 190, 0.26),
+                    transparent 32%
+            ),
+            radial-gradient(
+                    circle at 85% 15%,
+                    rgba(255, 197, 221, 0.2),
+                    transparent 32%
+            ),
+            radial-gradient(
+                    circle at 75% 85%,
+                    rgba(219, 86, 151, 0.22),
+                    transparent 35%
+            ),
+            radial-gradient(
+                    circle at 20% 90%,
+                    rgba(255, 215, 232, 0.18),
+                    transparent 30%
+            ),
+            url("./sakura-garden-background.png") center / cover no-repeat;
+}
+
+.login-page::before,
+.login-page::after {
+    content: "";
+    position: absolute;
+    border-radius: 43% 57% 58% 42% / 48% 42% 58% 52%;
+    pointer-events: none;
+    filter: blur(70px);
+    opacity: 0.7;
+    animation: liquidMove 14s ease-in-out infinite alternate;
+}
+
+.login-page::before {
+    width: 420px;
+    height: 420px;
+    left: -160px;
+    top: -130px;
+    background:
+            radial-gradient(
+                    circle,
+                    rgba(155, 82, 255, 0.65),
+                    transparent 70%
+            );
+}
+
+.login-page::after {
+    width: 450px;
+    height: 450px;
+    right: -180px;
+    bottom: -170px;
+    background:
+            radial-gradient(
+                    circle,
+                    rgba(72, 145, 255, 0.55),
+                    transparent 70%
+            );
+    animation-delay: -7s;
+}
+
+@keyframes liquidMove {
+    0% {
+        transform: translate3d(
+                0,
+                0,
+                0
+        ) scale(1);
+    }
+
+    35% {
+        transform: translate3d(
+                70px,
+                40px,
+                0
+        ) scale(1.12);
+    }
+
+    70% {
+        transform: translate3d(
+                -30px,
+                80px,
+                0
+        ) scale(0.95);
+    }
+
+    100% {
+        transform: translate3d(
+                40px,
+                -30px,
+                0
+        ) scale(1.08);
+        border-radius: 58% 42% 40% 60% / 43% 57% 43% 57%;
+    }
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 34px;
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.48),
+                    rgba(255, 255, 255, 0.2)
+            );
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+            0 40px 100px rgba(45, 35, 80, 0.2),
+            0 10px 35px rgba(45, 35, 80, 0.1),
+            inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(35px) saturate(160%);
+    -webkit-backdrop-filter: blur(35px) saturate(160%);
+}
+
+.header-section {
+    position: relative;
+    padding: 40px 30px 24px;
+    text-align: center;
+}
+
+.header-section::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+            radial-gradient(
+                    circle,
+                    rgba(255, 255, 255, 0.5),
+                    transparent 70%
+            );
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.app-title {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(30, 25, 45, 0.92);
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.9px;
+}
+
+.app-subtitle {
+    position: relative;
+    z-index: 1;
+    margin: 7px 0 0;
+    color: rgba(70, 65, 85, 0.62);
+    font-size: 13px;
+}
+
+.illustration-box {
+    position: relative;
+    z-index: 1;
+    height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.illustration-box svg {
+    width: 96px;
+    height: 96px;
+    filter: drop-shadow(0 12px 20px rgba(65, 50, 120, 0.14));
+}
+
+.illustration-box .character-body,
+.illustration-box .character-eye,
+.illustration-box .character-smile,
+.illustration-box .character-hand {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.28s ease, opacity 0.2s ease;
+}
+
+.illustration-box.is-watching svg {
+    animation: characterPeek 0.42s ease both;
+}
+
+.illustration-box.is-watching .character-eye-left,
+.illustration-box.is-watching .character-eye-right {
+    transform: translateX(2px);
+}
+
+.illustration-box.is-hiding .character-eye,
+.illustration-box.is-hiding .character-smile {
+    opacity: 0;
+}
+
+.illustration-box.is-hiding .character-hand-left {
+    transform: translate(9px, -23px) rotate(11deg);
+}
+
+.illustration-box.is-hiding .character-hand-right {
+    transform: translate(-9px, -23px) rotate(-11deg);
+}
+
+@keyframes characterPeek {
+    0% { transform: translateX(0) rotate(0); }
+    55% { transform: translateX(5px) rotate(2deg); }
+    100% { transform: translateX(2px) rotate(0); }
+}
+
+.sakura-petals {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sakura-petal {
+    position: absolute;
+    top: -12%;
+    width: 12px;
+    height: 18px;
+    border-radius: 70% 30% 70% 30%;
+    background: linear-gradient(135deg, rgba(255, 244, 251, 0.96), rgba(249, 151, 195, 0.82));
+    box-shadow: 0 3px 8px rgba(135, 63, 113, 0.16);
+    animation: sakuraFall linear infinite;
+}
+
+.petal-1 { left: 5%; animation-duration: 11s; animation-delay: -2s; }
+.petal-2 { left: 14%; animation-duration: 14s; animation-delay: -9s; transform: scale(0.7); }
+.petal-3 { left: 23%; animation-duration: 10s; animation-delay: -6s; }
+.petal-4 { left: 35%; animation-duration: 15s; animation-delay: -12s; transform: scale(0.65); }
+.petal-5 { left: 47%; animation-duration: 12s; animation-delay: -4s; }
+.petal-6 { left: 57%; animation-duration: 16s; animation-delay: -11s; transform: scale(0.85); }
+.petal-7 { left: 68%; animation-duration: 11s; animation-delay: -7s; }
+.petal-8 { left: 77%; animation-duration: 14s; animation-delay: -1s; transform: scale(0.65); }
+.petal-9 { left: 87%; animation-duration: 13s; animation-delay: -8s; }
+.petal-10 { left: 93%; animation-duration: 16s; animation-delay: -14s; transform: scale(0.75); }
+.petal-11 { left: 29%; animation-duration: 13s; animation-delay: -3s; transform: scale(0.5); }
+.petal-12 { left: 72%; animation-duration: 10s; animation-delay: -5s; transform: scale(0.55); }
+
+@keyframes sakuraFall {
+    0% { opacity: 0; translate: 0 -8vh; rotate: 0deg; }
+    10% { opacity: 0.9; }
+    50% { translate: 45px 52vh; rotate: 180deg; }
+    100% { opacity: 0; translate: -35px 112vh; rotate: 390deg; }
+}
+
+.form-card {
+    position: relative;
+    padding: 30px;
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.62),
+                    rgba(255, 255, 255, 0.36)
+            );
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow:
+            inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.welcome-title {
+    margin: 0;
+    color: rgba(30, 28, 35, 0.9);
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.welcome-subtitle {
+    margin: 6px 0 23px;
+    color: rgba(70, 68, 78, 0.58);
+    text-align: center;
+    font-size: 13px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-input {
+    width: 100%;
+    height: 51px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    outline: none;
+    border-radius: 17px;
+    color: rgba(30, 30, 35, 0.9);
+    background:
+            rgba(255, 255, 255, 0.38);
+    box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.55),
+            0 3px 10px rgba(40, 30, 70, 0.04);
+    font-family: inherit;
+    font-size: 15px;
+    transition:
+            background 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(70, 68, 78, 0.48);
+}
+
+.form-input:focus {
+    background:
+            rgba(255, 255, 255, 0.62);
+    border-color:
+            rgba(112, 91, 230, 0.38);
+    box-shadow:
+            0 0 0 4px rgba(112, 91, 230, 0.08),
+            inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.form-input:disabled {
+    opacity: 0.6;
+}
+
+.submit-btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 18px;
+    color: white;
+    background:
+            linear-gradient(
+                    135deg,
+                    rgba(111, 91, 230, 0.96),
+                    rgba(92, 70, 205, 0.96)
+            );
+    box-shadow:
+            0 10px 24px rgba(91, 70, 205, 0.25),
+            inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition:
+            transform 0.18s ease,
+            box-shadow 0.18s ease,
+            opacity 0.18s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+            0 14px 28px rgba(91, 70, 205, 0.3),
+            inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.submit-btn:active {
+    transform: scale(0.97);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.toggle-box {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.toggle-box p {
+    margin: 0;
+    color: rgba(70, 68, 78, 0.58);
+    font-size: 13px;
+}
+
+.toggle-btn {
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: #624fd5;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.toggle-btn:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .login-page {
+        padding:
+                calc(14px + env(safe-area-inset-top))
+                14px
+                calc(14px + env(safe-area-inset-bottom));
+    }
+
+    .login-card {
+        max-width: 430px;
+        border-radius: 32px;
+    }
+
+    .header-section {
+        padding: 34px 25px 20px;
+    }
+
+    .app-title {
+        font-size: 26px;
+    }
+
+    .illustration-box {
+        height: 95px;
+    }
+
+    .illustration-box svg {
+        width: 88px;
+        height: 88px;
+    }
+
+    .form-card {
+        padding:
+                27px
+                23px
+                calc(27px + env(safe-area-inset-bottom));
+    }
+
+    .form-input {
+        height: 52px;
+        font-size: 16px;
+    }
+
+    .submit-btn {
+        height: 53px;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-page {
+        padding: 9px;
+    }
+
+    .login-card {
+        border-radius: 28px;
+    }
+
+    .header-section {
+        padding: 28px 20px 17px;
+    }
+
+    .app-title {
+        font-size: 24px;
+    }
+
+    .app-subtitle {
+        font-size: 12px;
+    }
+
+    .illustration-box {
+        height: 78px;
+    }
+
+    .illustration-box svg {
+        width: 73px;
+        height: 73px;
+    }
+
+    .form-card {
+        padding: 23px 18px 25px;
+    }
+
+    .welcome-title {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-page::before,
+    .login-page::after,
+    .sakura-petal {
+        animation: none;
+    }
+
+    .submit-btn,
+    .form-input,
+    .illustration-box svg,
+    .illustration-box .character-body,
+    .illustration-box .character-eye,
+    .illustration-box .character-smile,
+    .illustration-box .character-hand {
+        transition: none;
+    }
+
+    .illustration-box.is-watching svg {
+        animation: none;
+    }
+}
