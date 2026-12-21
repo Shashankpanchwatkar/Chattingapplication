@@ -18,7 +18,7 @@ public class ConversationService {
     private final ConversationRepository conversationRepository;
 
 
-    // Create conversation
+
     public Conversation createConversation(
             List<String> participants) {
 
@@ -44,7 +44,7 @@ public class ConversationService {
     }
 
 
-    // Add a message
+
     public Conversation addMessage(
             String conversationId,
             String senderId,
@@ -85,7 +85,6 @@ public class ConversationService {
     }
 
 
-    // Get message history
     public List<Message> getMessageHistory(
             String conversationId) {
 

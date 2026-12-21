@@ -3,7 +3,6 @@ package com.example.ChattingApp.Config;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -22,6 +21,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -30,6 +30,9 @@ public class SecurityConfig {
 
     @Value("${jwt.secret}")
     private String jwtSecret;
+
+    @Value("${cors.allowed-origins}")
+    private String allowedOrigins;
 
     @Bean
     public SecurityFilterChain securityFilterChain(
@@ -65,14 +68,12 @@ public class SecurityConfig {
         CorsConfiguration configuration =
                 new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of(
-                        "http://localhost:3000",
-                        "http://10.234.219.155:3000",
-                        "http://192.168.56.1:3000",
-                        "https://chattingapp-one.vercel.app"
-                )
-        );
+        List<String> origins = Arrays.stream(
+                allowedOrigins.split(",")
+        ).map(String::trim).toList();
+
+        configuration.setAllowedOrigins(origins);
+
         configuration.setAllowedMethods(
                 List.of(
                         "GET",
@@ -100,7 +101,6 @@ public class SecurityConfig {
         return source;
     }
 
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -110,7 +110,6 @@ public class SecurityConfig {
     public RestTemplate restTemplate() {
         return new RestTemplate();
     }
-
 
     @Bean
     public JwtEncoder jwtEncoder() {
@@ -125,6 +124,7 @@ public class SecurityConfig {
                 .algorithm(MacAlgorithm.HS256)
                 .build();
     }
+
     @Bean
     public JwtDecoder jwtDecoder() {
 

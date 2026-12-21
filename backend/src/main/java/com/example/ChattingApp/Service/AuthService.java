@@ -3,8 +3,10 @@ package com.example.ChattingApp.Service;
 
 import com.example.ChattingApp.Dto.SigninRequest;
 import com.example.ChattingApp.Dto.SignupRequest;
+import com.example.ChattingApp.Dto.UserResponse;
 import com.example.ChattingApp.Entities.User;
 import com.example.ChattingApp.Repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -19,23 +21,24 @@ import java.time.Instant;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 
 public class AuthService {
 
 
-    @Autowired
-    private JwtEncoder jwtEncoder;
 
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-    @Autowired
-    private UserService userService;
+    private final JwtEncoder jwtEncoder;
 
 
+    private final UserRepository userRepository;
 
-    public ResponseEntity<?> signup(SignupRequest signupRequest) {
+    private final   PasswordEncoder passwordEncoder;
+
+    private final UserService userService;
+
+
+
+    public ResponseEntity<String> signup(SignupRequest signupRequest) {
 
         try {
 
@@ -80,7 +83,7 @@ public class AuthService {
         return ResponseEntity.ok().build();
     }
 
-    public ResponseEntity<?> signin(SigninRequest signinRequest) {
+    public ResponseEntity<String> signin(SigninRequest signinRequest) {
 
         try {
 

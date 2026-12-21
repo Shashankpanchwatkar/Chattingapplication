@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: ChattingApp
+
+  mongodb:
+    uri: ${MONGO_URI}
+
+server:
+  port: 8081
+  address: 0.0.0.0
+
+debug: false
+
+jwt:
+  secret: ${JWT_SECRET}

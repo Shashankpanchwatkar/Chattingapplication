@@ -6,9 +6,9 @@ import com.example.ChattingApp.Dto.SignupRequest;
 import com.example.ChattingApp.Service.AuthService;
 import lombok.RequiredArgsConstructor;
 
-import org.springframework.context.annotation.Configuration;
+
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,14 +23,14 @@ public class AuthController {
 
 
     @PostMapping("/signup")
-    public ResponseEntity<?> signup(
+    public ResponseEntity<String> signup(
             @RequestBody SignupRequest request) {
 
         return authService.signup(request);
     }
 
    @PostMapping("/signin")
-    public ResponseEntity<?> signin(
+    public ResponseEntity<String> signin(
             @RequestBody SigninRequest request
    )
    {

@@ -2,9 +2,9 @@ package com.example.ChattingApp.Repository;
 
 
 import com.example.ChattingApp.Entities.User;
-import org.springframework.data.domain.Example;
+
 import org.springframework.data.mongodb.repository.MongoRepository;
-import org.springframework.data.repository.support.Repositories;
+
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
