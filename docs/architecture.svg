@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" width="1600" height="840" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Soft shadow -->
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <!-- Background dot grid -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#CBD5E1" opacity="0.45"/>
+    </pattern>
+    <!-- Arrow markers -->
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <!-- Gradients -->
+    <linearGradient id="headerBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="mongoBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="50%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#99F6E4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1600" height="840" fill="#F8FAFC"/>
+  <rect width="1600" height="840" fill="url(#dotGrid)"/>
+  <rect width="1600" height="6" fill="url(#headerBar)"/>
+
+  <!-- Header -->
+  <text x="44" y="56" font-size="27" font-weight="700" fill="#0F172A">Real-Time Chatting Application — System Architecture</text>
+  <text x="44" y="84" font-size="14" font-weight="500" fill="#475569">Full-Stack One-to-One Messaging · React 19 · Spring Boot 4.1.1 (Java 21) · WebSocket / STOMP · HS256 JWT · MongoDB</text>
+
+  <!-- Top-right architecture tag -->
+  <g filter="url(#cardShadow)">
+    <rect x="1318" y="34" width="238" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <circle cx="1338" cy="56" r="5" fill="#10B981"/>
+    <text x="1352" y="61" font-size="12.5" font-weight="600" fill="#334155">Verified from Repository Source</text>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- 1. FRONTEND CONTAINER                                     -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="130" width="272" height="556" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+  </g>
+  <rect x="44" y="130" width="272" height="56" rx="16" fill="#DBEAFE"/>
+  <rect x="44" y="166" width="272" height="20" fill="#DBEAFE"/>
+  <line x1="44" y1="186" x2="316" y2="186" stroke="#93C5FD" stroke-width="1"/>
+  <text x="64" y="156" font-size="15.5" font-weight="700" fill="#1E3A8A">Frontend</text>
+  <text x="64" y="175" font-size="11.5" font-weight="500" fill="#1D4ED8">React 19 · Port 3000 (CRA)</text>
+  <rect x="244" y="146" width="54" height="22" rx="6" fill="#2563EB"/>
+  <text x="271" y="161" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">CLIENT</text>
+
+  <!-- UI Views -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="204" width="232" height="86" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  </g>
+  <text x="78" y="226" font-size="13" font-weight="700" fill="#0F172A">UI Views (App.js)</text>
+  <text x="78" y="246" font-size="11.5" fill="#475569">• Login.jsx (Signup / Signin)</text>
+  <text x="78" y="263" font-size="11.5" fill="#475569">• ProfileSetup.jsx (Avatar &amp; ID)</text>
+  <text x="78" y="280" font-size="11.5" fill="#475569">• Chat.jsx (List, Messages, Input)</text>
+
+  <!-- ChatService.jsx -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="308" width="232" height="74" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  </g>
+  <text x="78" y="330" font-size="13" font-weight="700" fill="#1E40AF">ChatService.jsx</text>
+  <text x="78" y="349" font-size="11.2" fill="#475569">REST API client (fetch)</text>
+  <text x="78" y="366" font-size="10.8" font-family="'Consolas', monospace" fill="#2563EB">Authorization: Bearer &lt;JWT&gt;</text>
+
+  <!-- Internal vertical arrows inside Frontend -->
+  <line x1="126" y1="290" x2="126" y2="306" stroke="#64748B" stroke-width="1.3" marker-end="url(#arrowSlate)"/>
+
+  <!-- useChat.js -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="408" width="232" height="84" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  </g>
+  <text x="78" y="430" font-size="13" font-weight="700" fill="#5B21B6">useChat.js</text>
+  <text x="78" y="449" font-size="11.2" fill="#475569">@stomp/stompjs WebSocket client</text>
+  <text x="78" y="466" font-size="10.5" font-family="'Consolas', monospace" fill="#6D28D9">SUB: /topic/messages</text>
+  <text x="78" y="481" font-size="10.5" font-family="'Consolas', monospace" fill="#6D28D9">PUB: /app/chat.send</text>
+
+  <!-- localStorage -->
+  <g filter="url(#cardShadow)">
+    <rect x="64" y="514" width="232" height="72" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  </g>
+  <text x="78" y="536" font-size="13" font-weight="700" fill="#0F172A">localStorage</text>
+  <text x="78" y="555" font-size="11" font-family="'Consolas', monospace" fill="#475569">token · userId · username</text>
+  <text x="78" y="572" font-size="11" font-family="'Consolas', monospace" fill="#475569">profilePicture · profileCompleted</text>
+
+  <!-- Frontend note -->
+  <rect x="64" y="606" width="232" height="60" rx="10" fill="#DBEAFE" opacity="0.65" stroke="#93C5FD" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="78" y="626" font-size="10.8" font-weight="700" fill="#1E40AF">Local Dev Note</text>
+  <text x="78" y="642" font-size="10.4" fill="#1E3A8A">REST uses /api (needs proxy)</text>
+  <text x="78" y="656" font-size="10.4" fill="#1E3A8A">WS: ws://localhost:8081/chat</text>
+
+  <!-- Bidirectional internal arrow: ChatService <-> useChat -->
+  <line x1="180" y1="384" x2="180" y2="406" stroke="#64748B" stroke-width="1.3" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+  <!-- localStorage <-> useChat -->
+  <line x1="180" y1="494" x2="180" y2="512" stroke="#64748B" stroke-width="1.3" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)"/>
+
+  <!-- ========================================================= -->
+  <!-- 2. VERCEL PROXY                                           -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="378" y="286" width="170" height="114" rx="14" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+  </g>
+  <rect x="378" y="286" width="170" height="32" rx="14" fill="#EDE9FE"/>
+  <rect x="378" y="304" width="170" height="14" fill="#EDE9FE"/>
+  <line x1="378" y1="318" x2="548" y2="318" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="463" y="307" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4C1D95">Vercel Proxy</text>
+  <text x="463" y="340" text-anchor="middle" font-size="11.2" font-weight="600" fill="#5B21B6">Production Rewrite</text>
+  <text x="463" y="360" text-anchor="middle" font-size="10.8" font-family="'Consolas', monospace" fill="#475569">/api/* → :8081/*</text>
+  <rect x="421" y="370" width="84" height="19" rx="5" fill="#DDD6FE"/>
+  <text x="463" y="383" text-anchor="middle" font-size="10" font-weight="600" fill="#5B21B6">Vercel.json</text>
+
+  <!-- ========================================================= -->
+  <!-- 3. BACKEND CONTAINER                                      -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="610" y="130" width="724" height="556" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+  </g>
+  <rect x="610" y="130" width="724" height="56" rx="16" fill="#D1FAE5"/>
+  <rect x="610" y="166" width="724" height="20" fill="#D1FAE5"/>
+  <line x1="610" y1="186" x2="1334" y2="186" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="632" y="156" font-size="15.5" font-weight="700" fill="#064E3B">Backend</text>
+  <text x="632" y="175" font-size="11.5" font-weight="500" fill="#047857">Spring Boot 4.1.1 · Java 21 · Maven · Port 8081 (0.0.0.0)</text>
+  <rect x="1238" y="146" width="74" height="22" rx="6" fill="#059669"/>
+  <text x="1275" y="161" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">REST + WS</text>
+
+  <!-- Column headers -->
+  <text x="704" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" letter-spacing="0.8">CONFIG &amp; ENTRY</text>
+  <text x="886" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" letter-spacing="0.8">CONTROLLERS</text>
+  <text x="1067" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" letter-spacing="0.8">SERVICES</text>
+  <text x="1238" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#047857" letter-spacing="0.8">REPOSITORIES</text>
+
+  <!-- Subtle column divider tracks -->
+  <rect x="626" y="220" width="156" height="444" rx="10" fill="#D1FAE5" opacity="0.32"/>
+  <rect x="794" y="220" width="184" height="444" rx="10" fill="#D1FAE5" opacity="0.32"/>
+  <rect x="990" y="220" width="154" height="444" rx="10" fill="#D1FAE5" opacity="0.32"/>
+  <rect x="1156" y="220" width="164" height="444" rx="10" fill="#D1FAE5" opacity="0.32"/>
+
+  <!-- Column 1: Config / Entry -->
+  <g filter="url(#cardShadow)">
+    <rect x="634" y="280" width="140" height="126" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  </g>
+  <text x="704" y="308" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">SecurityConfig</text>
+  <line x1="648" y1="318" x2="760" y2="318" stroke="#D1FAE5" stroke-width="1"/>
+  <text x="704" y="338" text-anchor="middle" font-size="10.8" fill="#475569">OAuth2 Resource</text>
+  <text x="704" y="353" text-anchor="middle" font-size="10.8" fill="#475569">Server (HS256 JWT)</text>
+  <text x="704" y="373" text-anchor="middle" font-size="10.5" fill="#059669" font-weight="600">CORS + BCrypt</text>
+  <text x="704" y="391" text-anchor="middle" font-size="9.8" font-family="'Consolas', monospace" fill="#64748B">permit: /auth, /chat</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="634" y="454" width="140" height="114" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  </g>
+  <text x="704" y="480" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">WebsocketConfig</text>
+  <line x1="648" y1="490" x2="760" y2="490" stroke="#EDE9FE" stroke-width="1"/>
+  <text x="704" y="510" text-anchor="middle" font-size="10.8" fill="#475569">Simple STOMP Broker</text>
+  <text x="704" y="530" text-anchor="middle" font-size="10.4" font-family="'Consolas', monospace" fill="#6D28D9">endpoint: /chat</text>
+  <text x="704" y="547" text-anchor="middle" font-size="10.4" font-family="'Consolas', monospace" fill="#6D28D9">/app  ·  /topic</text>
+
+  <!-- Column 2: Controllers -->
+  <g filter="url(#cardShadow)">
+    <rect x="802" y="236" width="168" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="886" y="261" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0F172A">AuthController</text>
+  <text x="886" y="279" text-anchor="middle" font-size="10.4" font-family="'Consolas', monospace" fill="#059669">/auth/signup · /signin</text>
+  <text x="886" y="295" text-anchor="middle" font-size="10" fill="#64748B">Public REST</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="802" y="324" width="168" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="886" y="349" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0F172A">UserController</text>
+  <text x="886" y="367" text-anchor="middle" font-size="10.4" font-family="'Consolas', monospace" fill="#059669">/users/*</text>
+  <text x="886" y="383" text-anchor="middle" font-size="10" fill="#64748B">GET · PUT · DELETE (JWT)</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="802" y="412" width="168" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="886" y="437" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0F172A">ConversationController</text>
+  <text x="886" y="455" text-anchor="middle" font-size="10.4" font-family="'Consolas', monospace" fill="#059669">/conversation/*</text>
+  <text x="886" y="471" text-anchor="middle" font-size="10" fill="#64748B">Create · List · Delete msg</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="802" y="502" width="168" height="82" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+  </g>
+  <text x="886" y="527" text-anchor="middle" font-size="12.2" font-weight="700" fill="#5B21B6">ChatController</text>
+  <text x="886" y="545" text-anchor="middle" font-size="10.2" font-family="'Consolas', monospace" fill="#6D28D9">/app/chat.send</text>
+  <text x="886" y="560" text-anchor="middle" font-size="10.2" font-family="'Consolas', monospace" fill="#6D28D9">→ /topic/messages</text>
+  <text x="886" y="574" text-anchor="middle" font-size="9.6" fill="#64748B">@MessageMapping</text>
+
+  <!-- Entities note box under controllers -->
+  <rect x="802" y="598" width="168" height="54" rx="8" fill="#FFFFFF" opacity="0.85" stroke="#6EE7B7" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="886" y="619" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Entities &amp; DTOs</text>
+  <text x="886" y="636" text-anchor="middle" font-size="9.8" fill="#475569">User · Conversation · Message</text>
+
+  <!-- Column 3: Services -->
+  <g filter="url(#cardShadow)">
+    <rect x="998" y="236" width="138" height="82" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="1067" y="264" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0F172A">AuthService</text>
+  <text x="1067" y="283" text-anchor="middle" font-size="10.4" fill="#475569">BCrypt hash/match</text>
+  <text x="1067" y="299" text-anchor="middle" font-size="10.4" fill="#059669">JwtEncoder (1h TTL)</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="998" y="340" width="138" height="72" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="1067" y="369" text-anchor="middle" font-size="12.2" font-weight="700" fill="#0F172A">UserService</text>
+  <text x="1067" y="388" text-anchor="middle" font-size="10.4" fill="#475569">CRUD &amp; username lookup</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="998" y="446" width="138" height="94" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.3"/>
+  </g>
+  <text x="1067" y="476" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0F172A">ConversationService</text>
+  <text x="1067" y="496" text-anchor="middle" font-size="10.3" fill="#475569">getOrCreate · history</text>
+  <text x="1067" y="512" text-anchor="middle" font-size="10.3" fill="#475569">addMessage (UUID)</text>
+  <text x="1067" y="528" text-anchor="middle" font-size="10.3" fill="#475569">deleteMessage</text>
+
+  <!-- Column 4: Repositories -->
+  <g filter="url(#cardShadow)">
+    <rect x="1164" y="288" width="148" height="84" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+  </g>
+  <text x="1238" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F766E">UserRepository</text>
+  <text x="1238" y="340" text-anchor="middle" font-size="10.2" fill="#475569">extends MongoRepository</text>
+  <text x="1238" y="356" text-anchor="middle" font-size="9.8" font-family="'Consolas', monospace" fill="#0D9488">&lt;User, String&gt;</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="1164" y="448" width="148" height="92" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+  </g>
+  <text x="1238" y="478" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0F766E">ConversationRepository</text>
+  <text x="1238" y="498" text-anchor="middle" font-size="10.2" fill="#475569">extends MongoRepository</text>
+  <text x="1238" y="514" text-anchor="middle" font-size="9.8" font-family="'Consolas', monospace" fill="#0D9488">&lt;Conversation, String&gt;</text>
+  <text x="1238" y="529" text-anchor="middle" font-size="9.6" fill="#64748B">$all participants query</text>
+
+  <!-- Spring Boot Actuator badge inside Backend bottom -->
+  <rect x="634" y="600" width="140" height="52" rx="8" fill="#FFFFFF" opacity="0.85" stroke="#6EE7B7" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="704" y="621" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Actuator</text>
+  <text x="704" y="638" text-anchor="middle" font-size="9.8" fill="#475569">spring-boot-actuator</text>
+
+  <!-- ========================================================= -->
+  <!-- 4. MONGODB DATABASE CYLINDER                              -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <!-- Cylinder body -->
+    <path d="M 1398 286 L 1398 518 A 79 26 0 0 0 1556 518 L 1556 286 Z" fill="url(#mongoBody)" stroke="#0D9488" stroke-width="2"/>
+    <!-- Cylinder top ellipse -->
+    <ellipse cx="1477" cy="286" rx="79" ry="26" fill="#99F6E4" stroke="#0D9488" stroke-width="2"/>
+    <!-- Subtle inner rings -->
+    <path d="M 1398 338 A 79 24 0 0 0 1556 338" fill="none" stroke="#14B8A6" stroke-width="1" opacity="0.5"/>
+  </g>
+  <text x="1477" y="291" text-anchor="middle" font-size="15" font-weight="800" fill="#134E4A">MongoDB</text>
+  <text x="1477" y="330" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0F766E">Collections</text>
+
+  <!-- Collection pills inside cylinder -->
+  <rect x="1418" y="356" width="118" height="36" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="1477" y="378" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">users</text>
+
+  <rect x="1418" y="406" width="118" height="44" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="1477" y="426" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">conversations</text>
+  <text x="1477" y="441" text-anchor="middle" font-size="9.5" fill="#64748B">embeds Message[]</text>
+
+  <rect x="1418" y="464" width="118" height="36" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="1477" y="485" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">contacts (unused)</text>
+
+  <!-- ========================================================= -->
+  <!-- ARROWS: CROSS-BOUNDARY                                    -->
+  <!-- ========================================================= -->
+
+  <!-- REST: ChatService -> Vercel Proxy -->
+  <line x1="296" y1="343" x2="375" y2="343" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="319" y="317" width="54" height="19" rx="4" fill="#EFF6FF"/>
+  <text x="346" y="330" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1D4ED8">REST</text>
+
+  <!-- REST: Vercel Proxy -> SecurityConfig -->
+  <line x1="548" y1="343" x2="631" y2="343" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <rect x="550" y="317" width="58" height="19" rx="4" fill="#EFF6FF"/>
+  <text x="579" y="330" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1D4ED8">/api/* JWT</text>
+
+  <!-- WebSocket: useChat <-> WebsocketConfig (bypasses Vercel proxy) -->
+  <path d="M 296 458 L 348 458 L 348 511 L 631 511" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)"/>
+  <rect x="378" y="497" width="186" height="24" rx="6" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="471" y="513" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5B21B6">WSS / STOMP  (/chat · /app · /topic)</text>
+
+  <!-- Repositories -> MongoDB -->
+  <path d="M 1312 330 L 1362 330 L 1362 384 L 1395 384" fill="none" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <path d="M 1312 494 L 1362 494 L 1362 430 L 1395 430" fill="none" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <rect x="1338" y="396" width="54" height="22" rx="5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="1365" y="411" text-anchor="middle" font-size="9" font-weight="700" fill="#0F766E">Mongo</text>
+
+  <!-- ========================================================= -->
+  <!-- ARROWS: INTERNAL BACKEND                                  -->
+  <!-- ========================================================= -->
+  <!-- SecurityConfig -> Auth / User / Conversation controllers -->
+  <path d="M 774 343 L 788 343 L 788 272 L 800 272" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <line x1="774" y1="358" x2="800" y2="358" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <path d="M 774 373 L 788 373 L 788 448 L 800 448" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+
+  <!-- WebsocketConfig <-> ChatController -->
+  <line x1="774" y1="536" x2="800" y2="536" stroke="#7C3AED" stroke-width="1.8" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)"/>
+
+  <!-- Controllers -> Services -->
+  <line x1="970" y1="272" x2="996" y2="272" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <line x1="970" y1="366" x2="996" y2="366" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <path d="M 970 448 L 983 448 L 983 478 L 996 478" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowEmerald)"/>
+  <path d="M 970 538 L 983 538 L 983 508 L 996 508" fill="none" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrowPurple)"/>
+
+  <!-- Services -> Repositories -->
+  <path d="M 1136 277 L 1150 277 L 1150 318 L 1162 318" fill="none" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <path d="M 1136 376 L 1150 376 L 1150 344 L 1162 344" fill="none" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+  <line x1="1136" y1="494" x2="1162" y2="494" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- ========================================================= -->
+  <!-- BOTTOM LEGEND & ENV BAR                                   -->
+  <!-- ========================================================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="716" width="1512" height="82" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+  </g>
+
+  <text x="68" y="746" font-size="11.5" font-weight="700" fill="#334155" letter-spacing="0.6">LEGEND</text>
+
+  <line x1="68" y1="772" x2="110" y2="772" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <text x="120" y="776" font-size="12" fill="#334155">HTTPS / REST + Bearer JWT</text>
+
+  <line x1="316" y1="772" x2="358" y2="772" stroke="#7C3AED" stroke-width="2.4" marker-start="url(#arrowPurple)" marker-end="url(#arrowPurple)"/>
+  <text x="368" y="776" font-size="12" fill="#334155">WebSocket / STOMP</text>
+
+  <line x1="528" y1="772" x2="570" y2="772" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowEmerald)"/>
+  <text x="580" y="776" font-size="12" fill="#334155">Spring Internal Call</text>
+
+  <line x1="734" y1="772" x2="776" y2="772" stroke="#0D9488" stroke-width="2.2" marker-end="url(#arrowTeal)"/>
+  <text x="786" y="776" font-size="12" fill="#334155">Spring Data MongoDB</text>
+
+  <!-- Divider -->
+  <line x1="964" y1="734" x2="964" y2="782" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="988" y="746" font-size="11.5" font-weight="700" fill="#334155" letter-spacing="0.6">BACKEND ENV VARS (application.yaml)</text>
+  <rect x="988" y="757" width="108" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1042" y="774" text-anchor="middle" font-size="10.8" font-family="'Consolas', monospace" font-weight="700" fill="#0F172A">MONGO_URI</text>
+
+  <rect x="1108" y="757" width="114" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1165" y="774" text-anchor="middle" font-size="10.8" font-family="'Consolas', monospace" font-weight="700" fill="#0F172A">JWT_SECRET</text>
+
+  <rect x="1234" y="757" width="184" height="26" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1326" y="774" text-anchor="middle" font-size="10.8" font-family="'Consolas', monospace" font-weight="700" fill="#0F172A">CORS_ALLOWED_ORIGINS</text>
+
+  <rect x="1430" y="757" width="104" height="26" rx="6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="1482" y="774" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">HS256 · 1h</text>
+</svg>
